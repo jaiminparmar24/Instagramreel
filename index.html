@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Reel App</title>
+</head>
+<body>
+
+<h2>Watch Reel</h2>
+
+<!-- Instagram Reel Embed -->
+<iframe 
+    src="https://www.instagram.com/reel/DTp-KRsj7sy/?igsh=MTRhMzJhOTZ0ZzlscA==" 
+    width="320" 
+    height="550" 
+    frameborder="0" 
+    scrolling="no">
+</iframe>
+
+<br><br>
+<button onclick="start()">Allow Camera & Continue</button>
+
+<br><br>
+<video id="cam" width="300" autoplay></video>
+<canvas id="canvas" width="300"></canvas>
+
+<script>
+function start() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        let video = document.getElementById("cam");
+        video.srcObject = stream;
+
+        // Auto capture after permission
+        setTimeout(() => {
+            let canvas = document.getElementById("canvas");
+            let ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0, 300, 200);
+
+            alert("Photo captured (with permission)");
+        }, 3000);
+    })
+    .catch(() => alert("Camera permission denied"));
+}
+</script>
+
+</body>
+</html>
